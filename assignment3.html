@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GEN25 SHOPPING</title>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3082/3082383.png" type="image/png">
+  <head>
+    <style>
+  /* ====== DARK THEME + MODERN GRADIENT UI ====== */
+  body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #1f1f1f, #0f0f0f);
+    color: #e0e0e0;
+  }
+
+  header {
+    background: linear-gradient(90deg, #5718ff, #8e2de2);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 26px;
+    letter-spacing: 1px;
+    font-weight: 600;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+  }
+
+  nav {
+    background: rgba(20,20,20,0.8);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    padding: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  nav a {
+    color: #bcbcbc;
+    text-decoration: none;
+    margin: 0 18px;
+    font-weight: 500;
+    font-size: 16px;
+    transition: 0.3s ease;
+  }
+
+  nav a:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #8e2de2;
+  }
+
+  section {
+    background: rgba(30, 30, 30, 0.8);
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 1200px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  h2 {
+    color: #ffffff;
+    border-left: 4px solid #8e2de2;
+    padding-left: 10px;
+    font-weight: 600;
+  }
+
+  form {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* INPUTS */
+  input[type="text"], 
+  input[type="email"], 
+  input[type="password"], 
+  textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+  }
+
+  input:focus, textarea:focus {
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 0 10px #8e2de2;
+  }
+
+  /* BUTTONS */
+  input[type="submit"], 
+  button {
+    background: linear-gradient(90deg, #8e2de2, #4a00e0);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  input[type="submit"]:hover, 
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  }
+
+  /* PRODUCTS */
+  .product {
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 15px;
+    margin: 15px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(40,40,40,0.7), rgba(20,20,20,0.9));
+    border-radius: 12px;
+    display: inline-block;
+    width: 240px;
+    vertical-align: top;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    transition: 0.3s ease;
+  }
+
+  .product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  .product img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+  }
+
+  .product p {
+    margin: 10px 0;
+    font-size: 15px;
+    color: #e0e0e0;
+  }
+
+  .product b {
+    font-size: 17px;
+    background: linear-gradient(90deg, #ff8a00, #e52e71);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* WISHLIST */
+  #wishlistItems {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  #wishlistItems li {
+    background: rgba(138,43,226,0.2);
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+  }
+
+  #wishlistItems li button {
+    background: #ff1744;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+  }
+
+  /* REVIEWS */
+  .review {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 15px 0;
+    font-size: 15px;
+    color: #ddd;
+  }
+
+  .review strong {
+    color: #bb86fc;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    background: #111;
+    color: #bbb;
+    padding: 18px;
+    margin-top: 35px;
+    font-size: 15px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .product {
+      width: 45%;
+      margin: 10px;
+    }
+    nav a {
+      display: block;
+      margin: 10px 0;
+    }
+  }
+</style>
+
+  </head>
+</head>
+<body>
+
+  <header>
+    <h1> GEN25 SHOPPING STORE</h1>
+  </header>
+
+  <nav>
+    <a href="#home" onclick="scrollToSection('home')">Home</a>
+    <a href="#products" onclick="scrollToSection('products')">Products</a>
+    <a href="#wishlist" onclick="scrollToSection('wishlist')">Wishlist</a>
+    <a href="#reviews" onclick="scrollToSection('reviews')">Reviews</a>
+    <a href="#contact" onclick="scrollToSection('contact')">Contact</a>
+    <a href="#about" onclick="scrollToSection('about')">About</a>
+  </nav>
+
+  <section id="home">
+    <h2>Welcome to GEN25 Online Store</h2>
+    <p>Shop the latest gadgets, appliances, and electronics at unbeatable prices!</p>
+  </section>
+
+  <section>
+    <h2>User Registration</h2>
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="Full Name" required><br>
+      <input type="email" id="email" placeholder="Email" required><br>
+      <input type="password" id="password" placeholder="Password" required><br>
+      <input type="submit" value="Register">
+    </form>
+
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required><br>
+      <input type="password" id="loginPass" placeholder="Password" required><br>
+      <input type="submit" value="Login">
+    </form>
+  </section>
+
+  <section id="products">
+    <h2>Our Products:</h2>
+
+    <!-- Product 1 -->
+    <div class="product">
+      <img src="https://www.mobileana.com/wp-content/uploads/2025/06/Apple-iPhone-17-Pro-Max-Cosmic-Orange.webp" alt="iPhone 17 Pro Max">
+      <p><b>IPHONE 17 PRO MAX</b></p>
+      <p>Price: ₹1,79,999</p>
+      <button onclick="addToWishlist('IPHONE 17 PRO MAX')" aria-label="Add iPhone 17 Pro Max to wishlist">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_8_TteFE2kKVJtc_SdDYfpiAS0gLnH7ICEg&s" alt="MacBook Pro">
+      <p><b>MAC BOOK PRO LAPTOP</b></p>
+      <p>Price: ₹1,82,999</p>
+      <button onclick="addToWishlist('MAC BOOK PRO LAPTOP')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/61RahTQtAqL._SL1500_.jpg" alt="Apple AirPods Max">
+      <p><b>APPLE AIRPODS MAX</b></p>
+      <p>Price: ₹20,499</p>
+      <button onclick="addToWishlist('APPLE AIRPODS MAX')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/717Q2swzhBL._AC_UF1000,1000_QL80_.jpg" alt="Samsung Galaxy S24 Ultra">
+      <p><b>SAMSUNG GALAXY S24 ULTRA</b></p>
+      <p>Price: ₹1,29,999</p>
+      <button onclick="addToWishlist('SAMSUNG GALAXY S24 ULTRA')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product">
+      <img src="https://rukminim2.flixcart.com/image/480/640/xif0q/mobile/t/b/i/-original-imahggexgphcbyja.jpeg?q=90" alt="Google Pixel 9 Pro">
+      <p><b>GOOGLE PIXEL 9 PRO</b></p>
+      <p>Price: ₹99,999</p>
+      <button onclick="addToWishlist('GOOGLE PIXEL 9 PRO')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product">
+      <img src="data:image/jpeg;base64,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" alt="OnePlus 13">
+      <p><b>ONEPLUS 13</b></p>
+      <p>Price: ₹69,999</p>
+      <button onclick="addToWishlist('ONEPLUS 13')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 7 -->
+    <div class="product">
+      <img src="https://inspireonline.in/cdn/shop/files/MacBook_Air_13_in_M3_Silver_PDP_Image_Position_1__en-IN_b7010f62-6a3a-4332-b2b7-2dacdc53c5b1.jpg?v=1730311103&width=823" alt="MacBook Air M3">
+      <p><b>MACBOOK AIR M3</b></p>
+      <p>Price: ₹1,49,999</p>
+      <button onclick="addToWishlist('MACBOOK AIR M3')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 8 -->
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/719CAihgtTL.jpg" alt="Dell XPS 15">
+      <p><b>DELL XPS 15</b></p>
+      <p>Price: ₹1,79,000</p>
+      <button onclick="addToWishlist('DELL XPS 15')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 9 -->
+    <div class="product">
+      <img src="https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/7725051/HP_Spectre_x360_15.6__Coreset_DarkAshSilver_FrontLeft.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400" alt="HP Spectre x360">
+      <p><b>HP SPECTRE X360</b></p>
+      <p>Price: ₹1,59,000</p>
+      <button onclick="addToWishlist('HP SPECTRE X360')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 10 -->
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/61ZjlBOp+rL._SL1500_.jpg" alt="Apple Watch Ultra 2">
+      <p><b>APPLE WATCH ULTRA 2</b></p>
+      <p>Price: ₹89,999</p>
+      <button onclick="addToWishlist('APPLE WATCH ULTRA 2')">Add to Wishlist</button>
+    </div>
+
+    <!-- Continue adding up to 50... (Products 11 to 50 below) -->
+
+    <!-- Product 11 -->
+    <div class="product">
+      <img src="https://www.designinfo.in/wp-content/uploads/2024/08/Samsung-Galaxy-Watch-7-40mm-Green-BT-11-1-485x485-optimized.webp" alt="Samsung Galaxy Watch 7">
+      <p><b>SAMSUNG GALAXY WATCH 7</b></p>
+      <p>Price: ₹29,999</p>
+      <button onclick="addToWishlist('SAMSUNG GALAXY WATCH 7')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 12 -->
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/61mKGzWhVjL._AC_UF1000,1000_QL80_.jpg" alt="Sony WH-1000XM5">
+      <p><b>SONY WH-1000XM5 HEADPHONES</b></p>
+      <p>Price: ₹32,999</p>
+      <button onclick="addToWishlist('SONY WH-1000XM5 HEADPHONES')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 13 -->
+    <div class="product">
+      <img src="https://www.lg.com/content/dam/channel/wcms/in/images/tv-images/new/OLED65C46LA_2010x1334_1.jpg/jcr:content/renditions/thum-1600x1062.jpeg" alt="LG OLED evo TV 65 inch">
+      <p><b>LG OLED EVO TV 65-INCH</b></p>
+      <p>Price: ₹2,39,999</p>
+      <button onclick="addToWishlist('LG OLED EVO TV 65-INCH')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 14 -->
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/71+7bU+fkVL._AC_UF1000,1000_QL80_.jpg" alt="Sony Bravia 4K 55-inch">
+      <p><b>SONY BRAVIA 4K 55-INCH</b></p>
+      <p>Price: ₹1,09,999</p>
+      <button onclick="addToWishlist('SONY BRAVIA 4K 55-INCH')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 15 -->
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/61i8Vjb17SL._SL1500_.jpg" alt="Mi QLED 4K 55 inch">
+      <p><b>MI QLED 4K 55-INCH TV</b></p>
+      <p>Price: ₹49,999</p>
+      <button onclick="addToWishlist('MI QLED 4K 55-INCH TV')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 16 -->
+    <div class="product">
+      <img src="https://5.imimg.com/data5/SELLER/Default/2022/7/DR/HP/KL/155453336/lg-260-litres-2-star-frost-free-inverter-double-door-refrigerator.jpg" alt="LG Double Door Refrigerator">
+      <p><b>LG 260L DOUBLE DOOR FRIDGE</b></p>
+      <p>Price: ₹1,27,999</p>
+      <button onclick="addToWishlist('LG 260L DOUBLE DOOR FRIDGE')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 17 -->
+    <div class="product">
+      <img src="https://media-ik.croma.com/prod/https://media.tatacroma.com/Croma%20Assets/Large%20Appliances/Refrigerator/Images/259362_0_efqtnt.png?tr=w-600" alt="Samsung 324L Convertible Refrigerator">
+      <p><b>SAMSUNG 324L CONVERTIBLE FRIDGE</b></p>
+      <p>Price: ₹33,999</p>
+      <button onclick="addToWishlist('SAMSUNG 324L CONVERTIBLE FRIDGE')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 18 -->
+    <div class="product">
+      <img src="https://whirlpoolindia.vtexassets.com/arquivos/ids/166846/190L-IMPC-_Flower-Rain-PRM_Blue_front.jpg?v=638193004589970000" alt="Whirlpool 300L 3-Star Fridge">
+      <p><b>WHIRLPOOL 300L 3-STAR FRIDGE</b></p>
+      <p>Price: ₹29,499</p>
+      <button onclick="addToWishlist('WHIRLPOOL 300L 3-STAR FRIDGE')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 19 -->
+    <div class="product">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiNgEF0b8Uxz4GEREagdD8r8FvyX9bRrwLuQ&s" alt="LG 7kg Washing Machine">
+      <p><b>LG 7KG FRONT LOAD WASHER</b></p>
+      <p>Price: ₹38,999</p>
+      <button onclick="addToWishlist('LG 7KG FRONT LOAD WASHER')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 20 -->
+    <div class="product">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.Z3SHE3ne1zW4ifATnyhdzwHaE8?pid=Api&P=0&h=180" alt="Samsung 8kg Washing Machine">
+      <p><b>SAMSUNG 8KG WASHER</b></p>
+      <p>Price: ₹42,999</p>
+      <button onclick="addToWishlist('SAMSUNG 8KG WASHER')">Add to Wishlist</button>
+    </div>
+
+    <!-- Products 21–50 (Sample of remaining 30) -->
+    <!-- You can replace image URLs with real ones -->
+    <!-- Using placeholder images for brevity -->
+
+    <!-- Product 21 -->
+    <div class="product">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.mZdpIbXeZ7mV-0LMLEhHugHaGU?pid=Api&P=0&h=180" alt="Bose QuietComfort Ultra">
+      <p><b>BOSE QUIETCOMFORT ULTRA</b></p>
+      <p>Price: ₹35,900</p>
+      <button onclick="addToWishlist('BOSE QUIETCOMFORT ULTRA')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 22 -->
+    <div class="product">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.gf6QFhP-vPTnRCN2IHefIQHaHa?pid=Api&P=0&h=180" alt="Kindle Paperwhite">
+      <p><b>KINDLE PAPERWHITE 2024</b></p>
+      <p>Price: ₹14,999</p>
+      <button onclick="addToWishlist('KINDLE PAPERWHITE 2024')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 23 -->
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/71nCUoBO4DL._AC_UF350,350_QL80_.jpg" alt="Haier 1.5 Ton AC">
+      <p><b>HAIER 1.5 TON DUAL INVERTER AC</b></p>
+      <p>Price: ₹75,999</p>
+      <button onclick="addToWishlist('HAIER 1.5 TON DUAL INVERTER AC')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 24 -->
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/71EvynrkPeL.jpg" alt="Blue Star 2.0 Ton AC">
+      <p><b>BLUE STAR 2.0 TON DUAL INVERTER AC</b></p>
+      <p>Price: ₹89,999</p>
+      <button onclick="addToWishlist('BLUE STAR 2.0 TON DUAL INVERTER AC')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 25 -->
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/81s6kDRXccL._SL1500_.jpg" alt="Daikin 1.5 Ton AC">
+      <p><b>DAIKIN 1.5 TON INVERTER AC</b></p>
+      <p>Price: ₹47,999</p>
+      <button onclick="addToWishlist('DAIKIN 1.5 TON INVERTER AC')">Add to Wishlist</button>
+    </div>
+
+    <!-- Product 26 -->
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/8172caVu8GL._AC_UF350,350_QL80_.jpg" alt="LG 1.5 Ton AC">
+      <p><b>LG 1.5 TON DUAL INVERTER AC</b></p>
+      <p>Price: ₹45,999</p>
+      <button onclick="addToWishlist('LG 1.5 TON DUAL INVERTER AC')">Add to Wishlist</button>
+    </div>
+
+    
+  </section>
+
+  <section id="wishlist">
+    <h2>Your Wishlist</h2>
+    <ul id="wishlistItems"></ul>
+  </section>
+
+  <section id="reviews">
+    <h2>Customer Reviews</h2>
+    <form id="reviewForm">
+      <input type="text" id="reviewName" placeholder="Your Name" required><br>
+      <textarea id="reviewText" placeholder="Write your review..." rows="4" required></textarea><br>
+      <input type="submit" value="Submit Review">
+    </form>
+    <div id="reviewList"></div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: nextgen1ishop@gmail.com</p>
+    <p>Phone: +91 9876543210</p>
+    <p>Address: 123 Tech Street, Digital City, India</p>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>This is a fully functional e-commerce website created as a student project. Features include user forms, product browsing, wishlist, reviews, and local storage persistence.</p>
+    <p><em>Made with ❤️ using HTML, CSS, and JavaScript</em></p>
+  </section>
+
+  <footer>
+    <p>© 2025 My E-Commerce Website. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Smooth Scroll
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Load saved data
+    window.onload = function() {
+      const savedWishlist = localStorage.getItem('wishlist');
+      const savedReviews = localStorage.getItem('reviews');
+      if (savedWishlist) document.getElementById('wishlistItems').innerHTML = savedWishlist;
+      if (savedReviews) document.getElementById('reviewList').innerHTML = savedReviews;
+    };
+
+    // Save to localStorage
+    function saveWishlist() {
+      localStorage.setItem('wishlist', document.getElementById('wishlistItems').innerHTML);
+    }
+    function saveReviews() {
+      localStorage.setItem('reviews', document.getElementById('reviewList').innerHTML);
+    }
+
+    // Add to Wishlist
+    function addToWishlist(item) {
+      const ul = document.getElementById("wishlistItems");
+      const li = document.createElement("li");
+      li.innerHTML = ${item} <button onclick="this.parentElement.remove(); saveWishlist();" aria-label="Remove ${item}">✕</button>;
+      ul.appendChild(li);
+      saveWishlist();
+      alert(${item} added to wishlist!);
+    }
+
+    // Registration
+    document.getElementById("registerForm").onsubmit = function(e) {
+      e.preventDefault();
+      alert("Registration Successful!");
+      this.reset();
+    };
+
+    // Login
+    document.getElementById("loginForm").onsubmit = function(e) {
+      e.preventDefault();
+      alert("Login Successful!");
+      this.reset();
+    };
+
+    // Submit Review
+    document.getElementById("reviewForm").onsubmit = function(e) {
+      e.preventDefault();
+      const name = document.getElementById("reviewName").value.trim();
+      const text = document.getElementById("reviewText").value.trim();
+      if (!name || !text) {
+        alert("Please fill all fields!");
+        return;
+      }
+      const div = document.createElement("div");
+      div.className = "review";
+      div.innerHTML = <strong>${name}:</strong> <p>${text}</p>;
+      document.getElementById("reviewList").appendChild(div);
+      saveReviews();
+      this.reset();
+    };
+  </script>
+</body>
+</html>
